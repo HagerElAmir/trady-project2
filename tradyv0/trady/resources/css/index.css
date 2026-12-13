@@ -1,0 +1,519 @@
+/* ============================================================
+   TradyB DESIGN SYSTEM — Charcoal + Orange
+   ============================================================ */
+
+/* ── 1. CSS Custom Properties ─────────────────────────────── */
+:root {
+    /* Brand colours */
+    --Trady-primary:        #252B33;
+    --Trady-primary-light:  #555D66;
+    --Trady-primary-dark:   #252B33;
+    --Trady-accent:         #F07836;
+    --Trady-accent-light:   #FFB36B;
+    --Trady-accent-dark:    #B84C17;
+    --Trady-accent-ink:     #A84215;
+    --Trady-accent-foreground: #252B33;
+    --Trady-action:         #B84C17;
+    --Trady-action-hover:   #A84215;
+    --Trady-action-foreground: #FFFFFF;
+
+    /* Surfaces */
+    --Trady-surface:        #F5F5F3;
+    --Trady-surface-card:   #FFFFFF;
+    --Trady-surface-tint:   #FFF4EB;
+    --Trady-border:         #D9DDE1;
+
+    /* Text */
+    --Trady-text-primary:   #252B33;
+    --Trady-text-secondary: #555D66;
+    --Trady-text-muted:     #737B84;
+
+    /* Shadows */
+    --Trady-shadow-sm:      0 1px 4px rgba(37, 43, 51, 0.06);
+    --Trady-shadow-md:      0 4px 16px rgba(37, 43, 51, 0.10);
+    --Trady-shadow-lg:      0 12px 40px rgba(37, 43, 51, 0.15);
+
+    /* Radii */
+    --Trady-radius-sm:      8px;
+    --Trady-radius-md:      12px;
+    --Trady-radius-lg:      16px;
+    --Trady-radius-xl:      24px;
+
+    /* Transitions */
+    --Trady-transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --Trady-transition:        250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --Trady-transition-slow:   400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Marquee (kept from original) */
+    --marquee-duration: 18s;
+}
+
+/* Dark mode overrides */
+.dark {
+    --Trady-primary:        #FFB36B;
+    --Trady-primary-light:  #FFB36B;
+    --Trady-primary-dark:   #252B33;
+    --Trady-accent:         #F07836;
+    --Trady-accent-light:   #FFB36B;
+    --Trady-accent-dark:    #B84C17;
+    --Trady-accent-ink:     #FFB36B;
+    --Trady-accent-foreground: #252B33;
+    --Trady-action:         #B84C17;
+    --Trady-action-hover:   #A84215;
+    --Trady-action-foreground: #FFFFFF;
+    --Trady-surface:        #1B2027;
+    --Trady-surface-card:   #252B33;
+    --Trady-surface-tint:   #342B24;
+    --Trady-border:         #414852;
+    --Trady-text-primary:   #F5F5F3;
+    --Trady-text-secondary: #C3C8CE;
+    --Trady-text-muted:     #9AA1A9;
+    --Trady-shadow-sm:      0 1px 4px rgba(0, 0, 0, 0.3);
+    --Trady-shadow-md:      0 4px 16px rgba(0, 0, 0, 0.4);
+    --Trady-shadow-lg:      0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ── 2. Base / Reset ──────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--Trady-surface);
+    font-family: 'Inter', 'Cairo', sans-serif;
+    color: var(--Trady-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--Trady-transition), color var(--Trady-transition);
+}
+
+.dark body {
+    background-color: var(--Trady-surface);
+}
+
+
+/* ── 3. Mobile Container (original, preserved) ────────────── */
+.mobile-container {
+    margin: 0 auto;
+    background-color: var(--Trady-surface-card);
+    min-height: 100vh;
+    box-shadow: var(--Trady-shadow-md);
+}
+
+.dark .mobile-container {
+    background-color: var(--Trady-surface-card);
+}
+
+.dark .btn-Trady-primary,
+.dark .Trady-toast-success,
+.dark .Trady-toast-info {
+    background-color: var(--Trady-primary-dark);
+    color: #fff;
+}
+
+.dark .btn-Trady-primary { background-color: var(--Trady-action); }
+.dark .Trady-toast-success { background-color: #17623f; }
+
+
+/* ── 4. Scrollbar (refined) ───────────────────────────────── */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--Trady-primary-light);
+    border-radius: 100px;
+    opacity: 0.6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--Trady-primary);
+}
+
+/* Hide scrollbar — kept from original */
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+
+/* ── 5. Typography helpers ────────────────────────────────── */
+.font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+/* Kept from original */
+.text-xxs {
+    font-size: 0.65rem;   /* 10.4px */
+    line-height: 1rem;    /* 16px */
+}
+
+
+/* ── 6. No-scroll (original, preserved) ──────────────────── */
+.no-scroll {
+    overflow: hidden;
+}
+
+
+/* ── 7. Expanding Clone (original, preserved) ─────────────── */
+.expanding-clone {
+    position: fixed;
+    z-index: 99999;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 320ms cubic-bezier(.2, .8, .2, 1);
+    will-change: top, left, width, height, opacity;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    background: inherit;
+}
+
+@media (min-width: 768px) {
+    .expanding-clone {
+        border-radius: 24px;
+    }
+}
+
+
+/* ── 8. Marquee (original, preserved) ────────────────────── */
+@keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+@keyframes marquee2 {
+    0%   { transform: translateX(100%); }
+    100% { transform: translateX(0); }
+}
+
+.marquee,
+.marquee2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    will-change: transform;
+}
+
+.marquee  { animation: marquee  var(--marquee-duration) linear infinite; }
+.marquee2 { animation: marquee2 var(--marquee-duration) linear infinite; }
+
+
+/* ── 9. Swiper overrides (original, preserved) ────────────── */
+.swiper-pagination-bullet-active {
+    background-color: var(--Trady-accent) !important;
+}
+
+.hero-swiper .swiper-pagination {
+    bottom: 10px !important;
+}
+
+
+/* ── 10. Skeleton Loading ─────────────────────────────────── */
+@keyframes skeleton-shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position:  400px 0; }
+}
+
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        #e7e9ec 25%,
+        #f5f5f3 50%,
+        #e7e9ec 75%
+    );
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+    border-radius: var(--Trady-radius-sm);
+    color: transparent !important;
+    pointer-events: none;
+    user-select: none;
+}
+
+.dark .skeleton {
+    background: linear-gradient(
+        90deg,
+        #303740 25%,
+        #3b424b 50%,
+        #303740 75%
+    );
+    background-size: 800px 100%;
+}
+
+
+/* ── 11. Scroll-Reveal Animations ────────────────────────── */
+/* Elements start invisible; JS adds .is-visible to trigger the animation */
+
+.reveal-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity  var(--Trady-transition-slow),
+        transform var(--Trady-transition-slow);
+}
+
+.reveal-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-fade {
+    opacity: 0;
+    transition: opacity var(--Trady-transition-slow);
+}
+
+.reveal-fade.is-visible {
+    opacity: 1;
+}
+
+
+/* ── 12. Buttons ──────────────────────────────────────────── */
+.btn-Trady-primary,
+.btn-Trady-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1;
+    border: none;
+    border-radius: var(--Trady-radius-md);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        background-color var(--Trady-transition-fast),
+        box-shadow       var(--Trady-transition-fast),
+        transform        var(--Trady-transition-fast);
+    white-space: nowrap;
+    user-select: none;
+}
+
+.btn-Trady-primary {
+    background-color: var(--Trady-action);
+    color: #ffffff;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--Trady-action) 25%, transparent);
+}
+
+.btn-Trady-primary:hover {
+    background-color: var(--Trady-action-hover);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--Trady-action) 32%, transparent);
+    transform: translateY(-1px);
+}
+
+.btn-Trady-primary:active {
+    background-color: var(--Trady-action-hover);
+    transform: translateY(0);
+    box-shadow: 0 1px 4px color-mix(in srgb, var(--Trady-action) 18%, transparent);
+}
+
+.btn-Trady-accent {
+    background-color: var(--Trady-accent);
+    color: var(--Trady-accent-foreground);
+    box-shadow: 0 2px 8px rgba(169, 190, 70, 0.20);
+}
+
+.btn-Trady-accent:hover {
+    background-color: var(--Trady-accent-light);
+    color: var(--Trady-primary-dark);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--Trady-accent) 26%, transparent);
+    transform: translateY(-1px);
+}
+
+.btn-Trady-accent:active {
+    background-color: var(--Trady-accent-dark);
+    color: #fff;
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(169, 190, 70, 0.16);
+}
+
+
+/* ── 13. Cards ────────────────────────────────────────────── */
+.Trady-card {
+    background-color: var(--Trady-surface-card);
+    border-radius: var(--Trady-radius-lg);
+    box-shadow: var(--Trady-shadow-sm);
+    border: 1px solid var(--Trady-border);
+    transition:
+        box-shadow  var(--Trady-transition),
+        transform   var(--Trady-transition),
+        border-color var(--Trady-transition);
+    overflow: hidden;
+}
+
+.Trady-card:hover {
+    box-shadow: var(--Trady-shadow-md);
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--Trady-accent) 24%, var(--Trady-border));
+}
+
+.Trady-card:active {
+    transform: translateY(0);
+    box-shadow: var(--Trady-shadow-sm);
+}
+
+
+/* ── 14. Badges ───────────────────────────────────────────── */
+.Trady-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.1875rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    border-radius: 100px;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+}
+
+.Trady-badge-primary {
+    background-color: color-mix(in srgb, var(--Trady-primary) 10%, var(--Trady-surface-card));
+    color: var(--Trady-primary);
+}
+
+.Trady-badge-accent {
+    background-color: color-mix(in srgb, var(--Trady-accent) 30%, var(--Trady-surface-card));
+    color: var(--Trady-accent-ink);
+}
+
+.dark .Trady-badge-accent {
+    color: var(--Trady-accent-ink);
+    background-color: color-mix(in srgb, var(--Trady-accent) 14%, var(--Trady-surface-card));
+}
+
+.Trady-badge-success {
+    background-color: #e8f5ee;
+    color: #17623f;
+}
+
+.dark .Trady-badge-success {
+    background-color: #143a2b;
+    color: #9be0b5;
+}
+
+.Trady-badge-danger {
+    background-color: rgba(239, 68, 68, 0.10);
+    color: #b91c1c;
+}
+
+.dark .Trady-badge-danger {
+    color: #f87171;
+}
+
+
+/* ── 15. Toast (used by TradyUI.toast()) ─────────────────── */
+#Trady-toast-container {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+}
+
+.Trady-toast {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--Trady-radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: var(--Trady-shadow-lg);
+    color: #fff;
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+    transition:
+        opacity   250ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.Trady-toast.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.Trady-toast.hide {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+}
+
+.Trady-toast-success { background: #17623f; }
+.Trady-toast-error   { background: #dc2626; }
+.Trady-toast-warning { background: var(--Trady-accent); color: var(--Trady-text-primary); }
+.Trady-toast-info    { background: var(--Trady-primary-light); }
+.dark .Trady-toast-info { background: #343b44; }
+
+
+/* ── 16. Global smooth transitions ───────────────────────── */
+a,
+button,
+input,
+select,
+textarea {
+    transition:
+        color            var(--Trady-transition-fast),
+        background-color var(--Trady-transition-fast),
+        border-color     var(--Trady-transition-fast),
+        box-shadow       var(--Trady-transition-fast),
+        opacity          var(--Trady-transition-fast);
+}
+
+img {
+    transition: opacity var(--Trady-transition);
+}
+
+
+/* ── 17. prefers-reduced-motion ──────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration:   0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration:  0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal-up,
+    .reveal-fade {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .skeleton {
+        animation: none;
+        background: #e7e9ec;
+    }
+
+    .dark .skeleton {
+        background: #303740;
+    }
+}
