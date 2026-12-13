@@ -1,6 +1,9 @@
 FROM php:8.4-apache
+
 RUN apt-get update && apt-get install -y \
-    git unzip libzip-dev libpng-dev libonig-dev libxml2-dev \
+    git unzip curl libzip-dev libpng-dev libonig-dev libxml2-dev \
+    && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+    && apt-get install -y nodejs \
     && docker-php-ext-install zip mbstring exif pcntl bcmath gd
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
@@ -10,11 +13,13 @@ COPY . .
 
 WORKDIR /var/www/html/trady
 RUN composer install --no-dev --optimize-autoloader
+RUN if [ -f package.json ]; then npm install && npm run build; fi
+RUN if [ -d /var/www/html/tradyimage ]; then cp -r /var/www/html/tradyimage /var/www/html/trady/public/tradyimage; fi
 
 ENV APACHE_DOCUMENT_ROOT /var/www/html/trady/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
 RUN sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
-RUN a2enmod rewrite
+RUN a2enmod rewrite headers
 
 RUN chown -R www-data:www-data /var/www/html/trady/storage /var/www/html/trady/bootstrap/cache \
     && chmod -R 775 /var/www/html/trady/storage /var/www/html/trady/bootstrap/cache
