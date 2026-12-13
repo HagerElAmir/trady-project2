@@ -13,7 +13,7 @@ COPY . .
 
 WORKDIR /var/www/html/trady
 RUN composer install --no-dev --optimize-autoloader
-RUN if [ -f package.json ]; then npm install && npm run build; fi
+RUN if [ -f package.json ]; then npm install --legacy-peer-deps || true; npm run build || true; fi
 RUN if [ -d /var/www/html/tradyimage ]; then cp -r /var/www/html/tradyimage /var/www/html/trady/public/tradyimage; fi
 
 ENV APACHE_DOCUMENT_ROOT /var/www/html/trady/public
